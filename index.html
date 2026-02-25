@@ -1,0 +1,306 @@
+<!-- 
+    Bu dosya, spor merkezi web sitesinin ana HTML yapısını içerir.
+    Sayfa, farklı bölümlerden oluşur: Başlık (Header), Ana Karşılama (Hero), İstatistikler, Dersler, BMI Hesaplayıcı, Eğitmenler, Satın Alma, Müşteri Yorumları, İletişim ve Alt Bilgi (Footer).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Powerfull Sport Center</title>
+    <!-- Harici stil dosyaları: Biri projenin kendi stili, diğeri ikonlar için Font Awesome. -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER: Sayfanın en üstündeki navigasyon çubuğu. Logo ve menü linklerini içerir. -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Powerfull Logo">
+        </div>
+        
+        <!-- Mobil menü için gizli bir checkbox ve butonu. -->
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-btn" id="menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <!-- Navigasyon linkleri. -->
+        <nav class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#classes">Classes</a>
+            <a href="#trainers">Trainer</a>
+            <a href="#review">Review</a>
+            <a href="#contact">Contact</a>
+            <a href="#join" class="btn-orange">JOIN US</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION: Sayfanın ana karşılama alanı. Büyük bir arka plan resmi ve tanıtım metni içerir. -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <span class="badge">POWERFULL</span>
+            <h1>Group<br>Practice<br>With Trainer</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus odit aut iste. Velit porro rerum, unde modi.</p>
+            <div class="hero-buttons">
+                <button class="btn-blue">Sign Up</button>
+                <button class="btn-transparent">Details</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION: İstatistiklerin (kurs sayısı, antrenman sayısı vb.) sergilendiği bölüm. -->
+    <section class="stats-container">
+        <div class="stat-box">
+            <h3>325</h3>
+            <p>Course</p>
+        </div>
+        <div class="stat-box">
+            <h3>405</h3>
+            <p>Work Out</p>
+        </div>
+        <div class="stat-box">
+            <h3>305</h3>
+            <p>Working Hour</p>
+        </div>
+        <div class="stat-box">
+            <h3>705</h3>
+            <p>Happy Client</p>
+        </div>
+    </section>
+
+    <!-- CLASSES SECTION: Sunulan derslerin (Yoga, Grup, Solo vb.) tanıtıldığı bölüm. Sekmeli bir yapıya sahiptir. -->
+    <section id="classes" class="classes-section">
+        <div class="section-title">
+            <h2>OUR CLASSES</h2>
+            <div class="orange-line"></div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </div>
+
+        <!-- Ders sekmeleri. Her bir buton, ilgili dersin içeriğini gösterir. -->
+        <div class="class-tabs">
+            <button class="tab-btn active" data-target="yoga">Yoga</button>
+            <button class="tab-btn" data-target="group">Group</button>
+            <button class="tab-btn" data-target="solo">Solo</button>
+            <button class="tab-btn" data-target="stretching">Stretching</button>
+        </div>
+
+        <!-- Sekmelere tıklandığında içeriğin değişeceği alan. -->
+        <div class="class-content-wrapper">
+            <div id="class-content" class="class-info">
+                <div class="text-side">
+                    <h3 id="class-title">Why are your Yoga?</h3>
+                    <p id="class-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur possimus voluptatum impedit, officiis cumque, enim ratione.</p>
+                    <br>
+                    <h3 id="class-time-title">When comes Yoga Your Time.</h3>
+                    
+                    <p id="class-time-1">Saturday-Sunday: 8:00am - 10:00am</p>
+                    <p id="class-time-2">Monday-Tuesday: 10:00am - 12:00pm</p>
+                    <p id="class-time-3">Wednesday-Friday: 3:00pm - 6:00pm</p>
+                </div>
+                <div class="img-side">
+                    <img src="assets/yoga.jpg" alt="Training Image" id="class-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI CALCULATOR SECTION: Vücut Kitle Endeksi (BMI) hesaplayıcısının bulunduğu bölüm. -->
+    <section id="bmi" class="bmi-section">
+        <div class="bmi-content">
+            <div class="bmi-text">
+                <h2>BMI Calculator</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+                
+                <!-- Boy ve kilo giriş alanları. -->
+                <div class="calculator-form">
+                    <input type="number" id="height" placeholder="Your Height (cm)">
+                    <input type="number" id="weight" placeholder="Your Weight (kg)">
+                </div>
+
+            </div>
+            
+            <div class="bmi-image-wrapper">
+                <!-- BMI sonucunun ve başlığının gösterildiği alan. -->
+                <div class="bmi-header">
+                    <h3>Your BMI</h3>
+                    <div id="bmi-value" class="bmi-result-box">
+                        --
+                    </div>
+                </div>
+                <img src="assets/bmi-index.jpg" alt="BMI Index Chart" class="bmi-img">
+                <!-- Sonuca göre hareket eden ok. -->
+                <div id="bmi-arrow" class="bmi-arrow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAINERS SECTION: En iyi eğitmenlerin sergilendiği bölüm. Kartlar üzerine gelince bilgi gösterilir. -->
+    <section id="trainers" class="trainers-section">
+        <div class="section-title">
+            <h2>OUR BEST TRAINERS</h2>
+            <div class="orange-line"></div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </div>
+
+        <div class="trainers-wrapper">
+            <!-- Her bir eğitmen için bir kart. -->
+            <div class="trainer-card">
+                <div class="trainer-img-box">
+                    <img src="assets/trainer1.jpg" alt="Trainer 1">
+                    <div class="trainer-info">
+                        <h4>Gina Doe</h4>
+                        <p>Yoga Trainer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-img-box">
+                    <img src="assets/trainer2.jpg" alt="Trainer 2">
+                    <div class="trainer-info">
+                        <h4>John Doe</h4>
+                        <p>Group Trainer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-img-box">
+                    <img src="assets/trainer3.jpg" alt="Trainer 3">
+                    <div class="trainer-info">
+                        <h4>Jane Doe</h4>
+                        <p>Cardio Trainer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PURCHASE SECTION: Satın alınabilecek ürünlerin sergilendiği bölüm. -->
+    <section id="purchase" class="purchase-section">
+        <div class="section-title">
+            <h2>PURCHASE FROM US</h2>
+            <div class="orange-line"></div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </div>
+        <div class="purchase-cards">
+            <!-- Her bir ürün için bir kart. -->
+            <div class="p-card">
+                <img src="assets/purchase1.jpg" alt="Kettlebell">
+                <h4>Kettlebell / 5kg</h4>
+                <p><span class="strike">89.99$</span> / 59.99$</p>
+                <div class="cart-add"><i class="fa-solid fa-cart-shopping"></i> Add To Cart</div>
+            </div>
+            <div class="p-card">
+                <img src="assets/purchase2.jpg" alt="Treadmill">
+                <h4>Treadmill</h4>
+                <p><span class="strike">899.99$</span> / 599.99$</p>
+                <div class="cart-add"><i class="fa-solid fa-cart-shopping"></i> Add To Cart</div>
+            </div>
+            <div class="p-card">
+                <img src="assets/purchase3.jpg" alt="Dumbell">
+                <h4>Adjustable Dumbell</h4>
+                <p><span class="strike">89.99$</span> / 59.99$</p>
+                <div class="cart-add"><i class="fa-solid fa-cart-shopping"></i> Add To Cart</div>
+            </div>
+            <div class="p-card">
+                <img src="assets/purchase4.jpg" alt="Kettlebell">
+                <h4>Kettlebell / 3kg</h4>
+                <p><span class="strike">89.99$</span> / 59.99$</p>
+                <div class="cart-add"><i class="fa-solid fa-cart-shopping"></i> Add To Cart</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEW SECTION: Müşteri yorumlarının bulunduğu bölüm. -->
+    <section id="review" class="review-section">
+        <div class="section-title">
+            <h2>REVIEW CLIENT</h2>
+            <div class="orange-line"></div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </div>
+
+        <div class="reviews-wrapper">
+            <!-- Her bir yorum için bir kart. -->
+            <div class="review-card">
+                <div class="client-header">
+                    <img src="assets/client1.jpg" alt="Client 1">
+                    <div class="client-info">
+                        <h4>Diet Expert</h4>
+                        <span>CFO</span>
+                    </div>
+                </div>
+                <div class="comment-box">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore eaque illo veritatis?</p>
+                    </div>
+            </div>
+
+            <div class="review-card">
+                <div class="client-header">
+                    <img src="assets/client2.jpg" alt="Client 2">
+                    <div class="client-info">
+                        <h4>Cardio Trainer</h4>
+                        <span>CEO</span>
+                    </div>
+                </div>
+                <div class="comment-box">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore eaque illo veritatis?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION: İletişim bilgilerinin ve bir formun bulunduğu bölüm. -->
+    <section id="contact" class="contact-section">
+        <div class="section-title">
+            <h2>CONTACT US</h2>
+            <div class="orange-line"></div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-item"><h4>Mobile Number</h4><p>+135 773 321 4442</p></div>
+                <div class="info-item"><h4>Email Address</h4><p>demo@demo.com</p></div>
+                <h3>Make An Appointment</h3>
+                <!-- Randevu formu. -->
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name">
+                    <input type="email" placeholder="Your Email">
+                    <textarea placeholder="Your Message"></textarea>
+                    <button type="submit" class="btn-orange">Send Message</button>
+                </form>
+            </div>
+            <!-- Google Haritalar entegrasyonu. -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.00425878428698!3d40.74076684379132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sGoogle!5e0!3m2!1sen!2sus!4v1624634289547!5m2!1sen!2sus" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER: Sayfanın en altındaki bölüm. Logo ve yardımcı linkleri içerir. -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <img src="assets/logo.png" alt="Powerfull Logo">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, voluptatum.</p>
+        </div>
+        <div class="footer-links">
+            <h4>Information</h4>
+            <a href="#">About Us</a>
+            <a href="#">Classes</a>
+            <a href="#">Blog</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-links">
+            <h4>Helpful Links</h4>
+            <a href="#">Services</a>
+            <a href="#">Supports</a>
+            <a href="#">Terms & Condition</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <!-- JavaScript dosyasının bağlantısı. -->
+    <script src="script.js"></script>
+</body>
+</html>
